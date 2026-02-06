@@ -1,0 +1,80 @@
+"""
+🧠 AWS + Python Coding Challenge (S3 CRUD with Validation)
+Scenario
+
+Build a lightweight storage service using AWS S3 and Python.
+The service will manage user records stored as JSON objects in an S3 bucket and must support CRUD operations with validation rules.
+---------------------------------------------------------------------------------------------------------------
+🪣 S3 Bucket Requirements
+
+The application must programmatically create an S3 bucket.
+The bucket name must be globally unique and generated at runtime.
+The bucket must be created before any data is written.
+If the bucket already exists, the application must continue without crashing.
+---------------------------------------------------------------------------------------------------------------
+📦 Data Model
+
+Each user record is stored as a JSON object with the following structure:
+
+{
+  "id": "string"
+  "name": "string",
+  "email": "string",
+  "created_at": "ISO-8601 timestamp",
+  "tags": {
+    "environment": "",
+    "company": "",
+    "location": ""
+  }
+}
+---------------------------------------------------------------------------------------------------------------
+🎯 Functional Requirements
+
+Design logic that supports the following operations:
+
+1️⃣ Bucket Initialization
+    - Create the S3 bucket
+    - Ensure it exists before any CRUD operations
+    - Handle duplicate bucket creation gracefully
+2️⃣ POST – Create User
+    - Create a new user record
+    - Initialize the tags object with empty values
+    Reject creation if:
+        - A user with the same id already exists
+        - Required top-level fields are missing
+3️⃣ GET – Retrieve User
+    -Fetch the user record from S3
+    - Return the parsed JSON object
+    - Handle the case where the user does not exist
+4️⃣ PUT – Update User (Tags Validation Required)
+    - Update only the tags object
+    - You must validate all tag fields before saving
+    - The update must fail if validation does not pass
+    - Existing data must not be overwritten if validation fails
+5️⃣ DELETE – Delete User
+    - Delete the user object from S3
+    - Operation must be idempotent (safe to call multiple times)
+---------------------------------------------------------------------------------------------------------------
+Validation Rules 
+General Tag Rules
+    - All tag values must be non-empty strings
+    - Only the following keys are allowed inside tags: [environment, company, location]
+    - Extra or missing tag keys must cause validation failure
+    - Allowed TAG values: 
+        environment = dev, int, prod
+        company = chase, verizon, citibank
+        location = dallas, new york florida
+---------------------------------------------------------------------------------------------------------------
+❌ Validation Failure Conditions
+    - Your update logic must reject the request if any of the following occur:
+    - Any tag value is an empty string
+    - Any tag key is missing
+    - Any extra tag key is provided
+    - A tag value does not match the allowed list
+    - Tag values are incorrect due to:
+    - Case sensitivity issues
+    - Leading or trailing whitespace
+    - The user does not exist
+    - The request attempts to update fields outside of tags
+"""
+
