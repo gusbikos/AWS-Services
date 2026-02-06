@@ -1,0 +1,3 @@
+Error: botocore.exceptions.ClientError: An error occurred (IllegalLocationConstraintException) when calling the CreateBucket operation: The unspecified location constraint is incompatible for the region specific endpoint this request was sent to.
+Fix: Had to enter the correct account credentials in aws configure
+
